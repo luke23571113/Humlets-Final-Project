@@ -2,7 +2,7 @@ const STEP = 1 / 30;
 
 export function createSimulation() {
     let remainder = 0;
-    const clock = { speed: 1, time: 0, advance };
+    const clock = { speed: 0, time: 0, advance };
     function advance(realSeconds, update) {
         if (!clock.speed) return;
         // Small steps keep movement and job decisions consistent at every speed.
