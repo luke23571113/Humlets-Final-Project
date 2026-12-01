@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Humlets</title>
+    <link rel="stylesheet" href="./src/tools.css">
+</head>
+<body>
+    <div id="speed-controls" role="group" aria-label="Simulation speed">
+        <button type="button" data-speed="0" aria-pressed="false">Pause</button>
+        <button type="button" data-speed="1" aria-pressed="true">
+            Normal
+            <small>1×</small>
+        </button>
+        <button type="button" data-speed="2" aria-pressed="false">
+            Fast
+            <small>2×</small>
+        </button>
+        <button type="button" data-speed="4" aria-pressed="false">
+            Very fast
+            <small>4×</small>
+        </button>
+    </div>
+
+    <aside id="tools" aria-label="World tools">
+        <div class="tool-row">
+            <button
+                class="medallion"
+                type="button"
+                data-tool="terrain"
+                aria-label="Paint terrain"
+                title="Paint terrain"
+                aria-expanded="false"
+                aria-controls="terrain-panel"
+            >
+                <img src="./ui/tool-0.png" alt="">
+            </button>
+
+            <section class="panel" id="terrain-panel" aria-labelledby="terrain-title" hidden>
+                <h2 id="terrain-title">Paint terrain</h2>
+
+                <fieldset class="materials">
+                    <legend>Ground</legend>
+                    <!-- tools.js adds one choice for each terrain material. -->
+                </fieldset>
+
+                <fieldset class="brush-sizes">
+                    <legend>Brush size</legend>
+                    <label>
+                        <input type="radio" name="size" value="1" checked>
+                        <span>1 × 1</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="size" value="3">
+                        <span>3 × 3</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="size" value="5">
+                        <span>5 × 5</span>
+                    </label>
+                </fieldset>
+            </section>
+        </div>
+
+        <div class="tool-row">
+            <button
+                class="medallion"
+                type="button"
+                data-tool="animals"
+                aria-label="Place animals"
+                title="Place animals"
+                aria-expanded="false"
+                aria-controls="animals-panel"
+            >
+                <img src="./ui/tool-1.png" alt="">
+            </button>
+
+            <section class="panel" id="animals-panel" aria-labelledby="animals-title" hidden>
+                <h2 id="animals-title">Place animals</h2>
+                <label class="animal">
+                    <input type="radio" name="animal" value="sheep" checked>
+                    <span>
+                        <img src="./ui/sheep.png" alt="">
+                        Sheep
+                    </span>
+                </label>
+                <label class="animal" id="human-option" hidden>
+                    <input type="radio" name="animal" value="human">
+                    <span>Human (testing)</span>
+                </label>
+
+                <p>Choose a creature, then click open ground.</p>
+                <output id="animal-status" aria-live="polite"></output>
+            </section>
+        </div>
+    </aside>
+
+    <details id="population">
+        <summary>Humans <strong data-total>0</strong></summary>
+        <div class="panel">
+            <h2>Population</h2>
+            <dl>
+                <dt>Hunters</dt>
+                <dd data-role="Hunter">0</dd>
+
+                <dt>Foragers</dt>
+                <dd data-role="Forager">0</dd>
+
+                <dt>Workers</dt>
+                <dd data-role="Worker">0</dd>
+
+                <dt>Young villagers</dt>
+                <dd data-role="Young">0</dd>
+
+                <dt class="housing">Occupied beds</dt>
+                <dd class="housing" data-beds></dd>
+            </dl>
+        </div>
+    </details>
+
+    <aside id="creature-info" aria-label="World information" hidden>
+        <strong class="creature-name"></strong>
+        <!-- The inspector fills in the selected creature or building stats. -->
+        <dl class="stats"></dl>
+    </aside>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

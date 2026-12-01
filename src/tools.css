@@ -1,0 +1,315 @@
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Left toolbar and wooden icon buttons. */
+#tools {
+    position: fixed;
+    z-index: 2;
+    left: 14px;
+    top: max(10px, calc(50% - 56px));
+    display: grid;
+    gap: 8px;
+    color: #3d301e;
+    font: 500 14px/1.35 "Trebuchet MS", system-ui, sans-serif;
+}
+
+.tool-row {
+    position: relative;
+}
+
+.medallion {
+    display: block;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    appearance: none;
+}
+
+.medallion img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.medallion:hover {
+    filter: brightness(1.12);
+}
+
+.medallion[aria-expanded="true"],
+.medallion:focus-visible {
+    outline: 3px solid #fff1b5;
+    outline-offset: 2px;
+}
+
+/* Shared popup panel. */
+.panel {
+    box-sizing: border-box;
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 0;
+    width: min(224px, calc(100vw - 94px));
+    max-height: 82vh;
+    overflow: auto;
+    padding: 14px;
+    border: 2px solid #62472c;
+    border-radius: 8px;
+    background: #fff2ce;
+    box-shadow:
+        inset 0 0 0 2px #ebd59b,
+        0 3px 0 #513b24aa,
+        0 5px 14px #34271c32;
+}
+
+#terrain-panel {
+    transform: translateY(-30%);
+}
+
+#animals-panel {
+    transform: translateY(-22%);
+}
+
+.panel h2 {
+    font: bold 19px/1.15 Georgia, serif;
+    margin: 0 0 12px;
+}
+
+.panel fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.panel legend {
+    font-weight: bold;
+    padding: 0;
+    margin-bottom: 5px;
+}
+
+/* Terrain choices and brush sizes. */
+.materials,
+.brush-sizes {
+    display: grid;
+    gap: 5px;
+}
+
+.materials {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.panel .brush-sizes {
+    margin-top: 12px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.panel label {
+    position: relative;
+    cursor: pointer;
+}
+
+/* The radio input handles selection. The span beside it shows the highlight. */
+.panel input {
+    position: absolute;
+    opacity: 0;
+}
+
+.panel label span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 30px;
+    border: 1px solid #b49c70;
+    border-radius: 4px;
+    background: #fff7e4;
+}
+
+.panel input:checked + span {
+    background: #e5edc9;
+    border-color: #5c713c;
+    box-shadow: inset 0 0 0 1px #5c713c;
+}
+
+.panel input:focus-visible + span {
+    outline: 2px solid #433a29;
+    outline-offset: 1px;
+}
+
+.materials i {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background-image: url('/ui/materials.png');
+    image-rendering: pixelated;
+}
+
+.animal img {
+    width: 40px;
+    image-rendering: pixelated;
+}
+
+.panel p,
+.panel output {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 12px;
+}
+
+.panel output:empty {
+    display: none;
+}
+
+/* Keep tool panels within reach on short screens. */
+@media (max-height: 450px) {
+    #tools {
+        top: 10px;
+        transform: none;
+    }
+
+    #terrain-panel,
+    #animals-panel {
+        transform: none;
+    }
+}
+
+/* Info box beside the cursor. */
+#creature-info {
+    position: fixed;
+    z-index: 3;
+    pointer-events: none;
+    min-width: 126px;
+    padding: 9px 12px;
+    border: 1px solid #545454;
+    background: white;
+    color: #222;
+    font: 14px/1.45 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+#creature-info .stats {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px 8px;
+    margin: 4px 0 0;
+}
+
+#creature-info dt {
+    color: #555;
+}
+
+#creature-info dd {
+    margin: 0;
+}
+
+#human-option:not([hidden]) {
+    display: block;
+    margin-top: 5px;
+}
+
+/* Simulation speed buttons. */
+#speed-controls {
+    position: fixed;
+    z-index: 2;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    background: #fff2ce;
+    border: 2px solid #62472c;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 #513b2480;
+}
+
+#speed-controls button {
+    border: 0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    white-space: nowrap;
+    background: transparent;
+    color: #493520;
+    cursor: pointer;
+    font: 600 13px/1.4 system-ui, sans-serif;
+}
+
+#speed-controls button:hover {
+    background: #f1dfac;
+}
+
+#speed-controls button[aria-pressed="true"] {
+    background: #574329;
+    color: white;
+}
+
+#speed-controls button:focus-visible {
+    outline: 2px solid #2372ae;
+    outline-offset: 1px;
+}
+
+#speed-controls small {
+    font-size: 0.85em;
+}
+
+/* Population counter and housing details. */
+#population {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    color: #3d301e;
+    font: 600 14px/1.35 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+#population summary {
+    cursor: pointer;
+    padding: 7px 12px;
+    border: 2px solid #62472c;
+    border-radius: 8px;
+    background: #fff2ce;
+    box-shadow: 0 2px 0 #513b2480;
+}
+
+#population summary:focus-visible {
+    outline: 2px solid #2372ae;
+    outline-offset: 2px;
+}
+
+#population .panel {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: 192px;
+}
+
+#population dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 0;
+    margin: 0;
+}
+
+#population dt {
+    font-weight: 500;
+}
+
+#population dd {
+    margin: 0;
+    text-align: right;
+}
+
+#population .housing {
+    margin-top: 4px;
+    padding-top: 7px;
+    border-top: 1px solid #b49c70;
+}

@@ -1,0 +1,89 @@
+{
+  "grass-material": {
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 96
+  },
+  "dirt-material": {
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 96
+  },
+  "sand-material": {
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 96
+  },
+  "water-material": {
+    "x": 384,
+    "y": 0,
+    "width": 128,
+    "height": 96
+  },
+  "grass-dirt": {
+    "x": 512,
+    "y": 0,
+    "width": 54,
+    "height": 36
+  },
+  "grass-sand": {
+    "x": 566,
+    "y": 0,
+    "width": 54,
+    "height": 36
+  },
+  "dirt-sand": {
+    "x": 620,
+    "y": 0,
+    "width": 54,
+    "height": 36
+  },
+  "grass-water": {
+    "x": 0,
+    "y": 96,
+    "width": 972,
+    "height": 36,
+    "sliceX": 18,
+    "anims": {
+      "tide": {
+        "from": 0,
+        "to": 17,
+        "speed": 10,
+        "loop": true
+      }
+    }
+  },
+  "dirt-water": {
+    "x": 0,
+    "y": 132,
+    "width": 972,
+    "height": 36,
+    "sliceX": 18,
+    "anims": {
+      "tide": {
+        "from": 0,
+        "to": 17,
+        "speed": 10,
+        "loop": true
+      }
+    }
+  },
+  "sand-water": {
+    "x": 0,
+    "y": 168,
+    "width": 972,
+    "height": 36,
+    "sliceX": 18,
+    "anims": {
+      "tide": {
+        "from": 0,
+        "to": 17,
+        "speed": 10,
+        "loop": true
+      }
+    }
+  }
+}
